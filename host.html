@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum Quarrel — Host Screen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="host.css">
+</head>
+<body>
+<header>
+  <div class="htitle"><b>QUORUM QUARREL</b><span>Host Screen</span></div>
+  <div class="chips">
+    <span class="chip" id="chip-awake" title="Keeps the display from sleeping / screensaver">Screen: ...</span>
+    <span class="chip" id="chip-board">Board: not connected</span>
+    <label class="chip tog"><input type="checkbox" id="localAudio"> Also play sound here</label>
+  </div>
+  <button class="btn gold" id="openBoard">&#9654; Open Game Board Window</button>
+</header>
+
+<main>
+  <div class="col">
+    <!-- QUESTION -->
+    <section class="card" id="qcard">
+      <div class="qhead">
+        <span class="rtag">ROUND <b id="h-round">0</b></span>
+        <label class="mult">Multiplier
+          <select id="mult"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option></select>
+        </label>
+        <span class="phase" id="h-phase"></span>
+        <div class="spacer"></div>
+        <button class="btn" id="btn-showq">Show question on board</button>
+      </div>
+      <div id="qtext" class="qtext">Press <b>Next Round</b> to load the first question.</div>
+      <div id="alist" class="alist"></div>
+      <div class="row wrap">
+        <button class="btn gold" id="btn-next">Next Round &#9654;</button>
+        <button class="btn" id="btn-swap">Swap Question</button>
+        <button class="btn" id="btn-search">Search / Pick&hellip;</button>
+        <button class="btn" id="btn-custom">Custom Question&hellip;</button>
+        <label class="mini">Min. answers
+          <select id="minAns"><option>4</option><option selected>5</option><option>6</option><option>7</option></select>
+        </label>
+      </div>
+      <div class="hint" id="h-hint"></div>
+    </section>
+
+    <!-- FAST MONEY -->
+    <section class="card" id="fmcard">
+      <div class="row between">
+        <h2>Fast Money</h2>
+        <div class="row">
+          <label class="mini">Target <input type="number" id="fmTarget" value="200" style="width:70px"></label>
+          <button class="btn" id="fm-new">New Fast Money Set</button>
+        </div>
+      </div>
+      <div class="row wrap tmr">
+        <button class="btn blue" data-t="20">&#9201; Player 1 &mdash; 20s</button>
+        <button class="btn blue" data-t="25">&#9201; Player 2 &mdash; 25s</button>
+        <button class="btn" id="fm-stop">Stop / Clear Timer</button>
+        <span class="bigtimer" id="h-timer"></span>
+      </div>
+      <div id="fm-table"></div>
+      <div class="row between"><div class="fmtotal">Total: <b id="h-fmtotal">0</b></div></div>
+    </section>
+
+  </div>
+
+  <div class="col">
+    <!-- SOUNDBOARD -->
+    <section class="card">
+      <h2>Sound Board <small>(keys in brackets)</small></h2>
+      <div class="sb">
+        <button class="sbtn s-intro" data-s="intro"><i>&#127926;</i>Intro Theme<kbd>I</kbd></button>
+        <button class="sbtn s-wrong" data-s="wrong"><i>&#10006;</i>Wrong (X)<kbd>F</kbd></button>
+        <button class="sbtn s-correct" data-s="correct"><i>&#10004;</i>Correct<kbd>C</kbd></button>
+        <button class="sbtn s-said" data-s="you-said"><i>&#128483;</i>You Said&hellip;<kbd>Y</kbd></button>
+        <button class="sbtn s-ding" data-s="ding"><i>&#128718;</i>Ding<kbd>D</kbd></button>
+        <button class="sbtn s-stop" data-s="stop"><i>&#9632;</i>Stop Sounds<kbd>S</kbd></button>
+      </div>
+    </section>
+
+    <!-- BOARD VIEW -->
+    <section class="card">
+      <h2>Board Screen</h2>
+      <div class="row wrap views">
+        <button class="btn" data-v="intro">Intro Logo</button>
+        <button class="btn" data-v="board">Game Board</button>
+        <button class="btn" data-v="fm">Fast Money</button>
+        <button class="btn" data-v="winner">&#127942; Winner</button>
+      </div>
+    </section>
+
+    <!-- TEAMS & PLAY -->
+    <section class="card">
+      <h2>Teams &amp; Scoring</h2>
+      <div class="teams">
+        <div class="tbox" id="tb0"></div>
+        <div class="tbox" id="tb1"></div>
+      </div>
+      <div class="bankrow">Round bank <b id="h-bank">0</b> <small id="h-bankx"></small></div>
+      <div class="row wrap">
+        <button class="btn award" id="aw0">Award bank &rarr; <span id="awn0"></span></button>
+        <button class="btn award" id="aw1">Award bank &rarr; <span id="awn1"></span></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Strikes &amp; Steal <small>(<kbd>X</kbd> = strike)</small></h2>
+      <div class="strikeview" id="h-strikes"><i></i><i></i><i></i></div>
+      <div class="row wrap">
+        <button class="btn red big" id="btn-strike">&#10006; STRIKE (counts)</button>
+        <button class="btn red" id="btn-xface">X &mdash; face-off / no count</button>
+      </div>
+      <div class="row wrap">
+        <button class="btn" id="btn-unstrike">Undo strike</button>
+        <button class="btn" id="btn-reveal-rest">Reveal remaining answers</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="dlg-search">
+  <h3>Pick a question</h3>
+  <input type="search" id="sq" placeholder="Search 8,000+ questions… (e.g. wine, coffee, boss)">
+  <div id="sres" class="sres"></div>
+  <div class="row between"><small id="scount"></small><button class="btn" onclick="this.closest('dialog').close()">Close</button></div>
+</dialog>
+
+<dialog id="dlg-custom">
+  <h3>Custom question</h3>
+  <p class="hint">First line = the question. Then one answer per line: <code>ANSWER | points</code> (best answer first, up to 8).</p>
+  <textarea id="ctext" rows="12" placeholder="Name a famous wine region&#10;NAPA VALLEY | 38&#10;BORDEAUX | 24&#10;TUSCANY | 15&#10;CHAMPAGNE | 12&#10;RIOJA | 6"></textarea>
+  <div class="row between"><button class="btn" onclick="this.closest('dialog').close()">Cancel</button><button class="btn gold" id="cload">Load Question</button></div>
+</dialog>
+
+<script src="common.js"></script>
+<script src="data/questions.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

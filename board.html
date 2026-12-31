@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quorum Quarrel — Game Board</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<!-- shared SVG gradient for strike X -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="xg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7a6b"/><stop offset=".45" stop-color="#e30a0a"/><stop offset="1" stop-color="#7d0000"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="viewport">
+<div id="stage">
+  <div class="bg"><div class="rays"></div><div class="vignette"></div></div>
+
+  <!-- INTRO -->
+  <section id="v-intro" class="view">
+    <div class="logo huge">
+      <div class="logo-ring"><div class="logo-inner">
+        <span class="logo-l1">QUORUM</span>
+        <span class="logo-l2">QUARREL</span>
+      </div></div>
+    </div>
+    <div class="vs" id="intro-vs"><span id="iv-a">TEAM A</span><em>VS</em><span id="iv-b">TEAM B</span></div>
+  </section>
+
+  <!-- MAIN BOARD -->
+  <section id="v-board" class="view">
+    <div class="round-pill"><span id="b-round">ROUND 1</span><b id="b-mult"></b></div>
+    <div class="bank">
+      <div class="bank-label">TOTAL</div>
+      <div class="bank-val" id="b-bank">0</div>
+    </div>
+    <div class="frame" id="frame"><div class="grid" id="grid"></div></div>
+
+    <div class="team left" id="team0"><div class="tname" id="tn0"></div><div class="tscore" id="ts0">0</div><div class="tflag" id="tf0"></div></div>
+    <div class="team right" id="team1"><div class="tname" id="tn1"></div><div class="tscore" id="ts1">0</div><div class="tflag" id="tf1"></div></div>
+
+    <div class="footer-mid">
+      <div class="qbar" id="qbar"></div>
+      <div class="strikes" id="strikes"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- FAST MONEY -->
+  <section id="v-fm" class="view">
+    <div class="fm-title">FAST MONEY</div>
+    <div class="fm-timer" id="fm-timer"></div>
+    <div class="fm-grid" id="fm-grid"></div>
+    <div class="fm-total"><span>TOTAL</span><b id="fm-total">0</b></div>
+    <div class="fm-target" id="fm-target">200 POINTS TO WIN</div>
+  </section>
+
+  <!-- WINNER -->
+  <section id="v-winner" class="view">
+    <div class="win-wrap">
+      <div class="win-top">AND THE WINNER IS&hellip;</div>
+      <div class="win-name" id="win-name"></div>
+      <div class="win-score" id="win-score"></div>
+    </div>
+  </section>
+
+  <!-- overlays -->
+  <div id="strike-fx"></div>
+  <div id="banner"></div>
+  <div id="youSaid">YOU SAID&hellip;</div>
+  <canvas id="confetti" width="1920" height="1080"></canvas>
+</div>
+</div>
+
+<div id="gate"><div><b>CLICK ANYWHERE</b><span>to enable game sound on this screen</span></div></div>
+<div id="hint">Press <kbd>F</kbd> or double-click for full screen</div>
+
+<script src="common.js"></script>
+<script src="board.js"></script>
+</body>
+</html>
